@@ -59,3 +59,10 @@ npm run test:e2e
 ```
 
 A suíte de navegador cria perfis isolados e verifica contagem, persistência e uso offline. Para usar um Chrome já instalado, defina `CHROMIUM_PATH` com o caminho do executável. Para validar a interface de uma instância self-hosted em execução, defina `RITMO_TEST_URL` com seu endereço.
+
+#### Mobile View
+<img width="371" height="659" alt="image" src="https://github.com/user-attachments/assets/0af18e93-5870-49fb-b076-8096fb464032" />
+
+#### Web View
+<img width="1066" height="821" alt="image" src="https://github.com/user-attachments/assets/10324f91-3a42-4047-962c-3daa3a62bc3e" />
+
