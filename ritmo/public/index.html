@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9fbff">
+  <meta name="description" content="Um calendário pessoal para acompanhar seus hábitos.">
+  <title>Ritmo · Hábitos</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Ritmo</div>
+    <time id="header-date"></time>
+  </header>
+  <nav aria-label="Telas">
+    <button id="home-tab" aria-current="page">Home</button>
+    <button id="habits-tab">Hábitos</button>
+  </nav>
+  <noscript>Ative o JavaScript para abrir seu calendário.</noscript>
+  <p id="loading" role="status">Carregando hábitos…</p>
+  <div class="notice" id="error" hidden>
+    <p id="error-message" role="alert"></p>
+    <button class="link" id="retry" hidden>Tentar novamente</button>
+  </div>
+  <div id="pager" hidden>
+    <div class="pages" id="page-controls">
+      <button class="arrow" id="previous" aria-label="Hábito anterior">‹</button>
+      <span id="position"></span>
+      <button class="arrow" id="next" aria-label="Próximo hábito">›</button>
+    </div>
+    <button class="link plus" id="new-habit" aria-controls="creation">Criar hábito</button>
+  </div>
+  <form id="creation" hidden>
+    <label for="habit-name">Nome do hábito</label>
+    <input id="habit-name" name="name" type="text" maxlength="60" required autocomplete="off">
+    <div class="actions">
+      <button class="primary" id="save" type="submit">Criar hábito</button>
+      <button class="link" id="cancel" type="button">Cancelar</button>
+    </div>
+  </form>
+  <section id="calendar-panel" aria-labelledby="title" hidden>
+    <h1 id="title" aria-live="polite"></h1>
+    <p id="range"></p>
+    <div class="calendar">
+      <div class="weekdays" aria-hidden="true"><span>Seg</span><span></span><span>Qua</span><span></span><span>Sex</span><span></span><span>Dom</span></div>
+      <div class="weeks" id="weeks" role="group" aria-label="Calendário de ocorrências" aria-describedby="calendar-help"></div>
+      <p id="calendar-help" class="sr-only">Use as setas para selecionar um dia ou uma semana.</p>
+    </div>
+    <div class="legend" aria-label="Intensidade de zero a quatro ou mais registros">
+      Menos <span class="scale" aria-hidden="true"><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i></span> Mais
+    </div>
+    <div class="details" role="status" aria-atomic="true">
+      <div><strong id="day"></strong><small id="breakdown"></small></div>
+      <span id="total"></span>
+    </div>
+    <div id="record-row" hidden>
+      <strong id="today-count" aria-live="polite"></strong>
+      <button class="primary plus" id="record">Registrar</button>
+    </div>
+  </section>
+  <section id="empty" hidden>
+    <h1 id="empty-title">Seus hábitos</h1>
+    <p>Crie seu primeiro hábito para começar a registrar.</p>
+    <button class="primary plus" id="first-habit">Criar hábito</button>
+  </section>
+</main>
+</body>
+</html>

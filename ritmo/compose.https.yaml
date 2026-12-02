@@ -1,0 +1,7 @@
+services:
+  ritmo:
+    environment:
+      RITMO_SITE_ADDRESS: ${RITMO_DOMAIN:?Informe o domínio público para HTTPS}
+    ports:
+      - "80:80"
+      - "443:443"

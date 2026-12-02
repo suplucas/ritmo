@@ -1,0 +1,6 @@
+{$RITMO_SITE_ADDRESS::80} {
+	root * /srv/ritmo
+	encode zstd gzip
+	header Cache-Control "no-cache"
+	file_server
+}
